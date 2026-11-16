@@ -1,0 +1,37 @@
+# Build recipe for F-Droid. To submit: fork https://gitlab.com/fdroid/fdroiddata, copy this file to
+# metadata/dev.liorbass.babybuddy.yml, check it with `fdroid lint` / `fdroid build -v -l dev.liorbass.babybuddy`
+# (or let the merge request's CI do it), and open a merge request. Submitted as fdroiddata!57666.
+Categories:
+  - Health Manager
+  - Sports & Health
+License: Apache-2.0
+AuthorName: liorbass
+SourceCode: https://github.com/liorbass/baby-buddy-modern-android
+IssueTracker: https://github.com/liorbass/baby-buddy-modern-android/issues
+Changelog: https://github.com/liorbass/baby-buddy-modern-android/releases
+
+AutoName: Baby Buddy Companion
+
+RepoType: git
+Repo: https://github.com/liorbass/baby-buddy-modern-android.git
+
+Builds:
+  - versionName: 1.14.1
+    versionCode: 11401
+    commit: d11792d807a71984734d89ab4ee468e790e1cf63
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-java-alternatives -a
+    gradle:
+      - yes
+    prebuild:
+      - sed -i -e '/signingConfig = signingConfigs.getByName("release")/d' build.gradle.kts
+      - echo 'selfUpdate=false' >> ../gradle.properties
+      - sed -i -e '/REQUEST_INSTALL_PACKAGES/d' src/main/AndroidManifest.xml
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.14.1
+CurrentVersionCode: 11401
