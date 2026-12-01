@@ -804,7 +804,7 @@
     <string name="trends_growth_latest">最新：%1$s（%2$s），%3$s百分位%4$s。点击数据点可编辑。</string>
     <string name="trends_who_median">中线：WHO 中位数（%s百分位）</string>
     <string name="trends_birth">出生</string>
-    <string name="trends_months_short">%d月</string>
+    <string name="trends_months_short">%d个月</string>
 
     <!-- Common words -->
     <string name="none_yet">暂无</string>
