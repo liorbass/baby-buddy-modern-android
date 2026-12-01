@@ -28,7 +28,7 @@ val buildDate: String = providers.of(BuildDate::class.java) {}.get()
 
 android {
   namespace = "com.example"
-  compileSdk { version = release(37) }
+  compileSdk { version = release(37) { minorApiLevel = 1 } }
 
   defaultConfig {
     applicationId = "dev.liorbass.babybuddy"
