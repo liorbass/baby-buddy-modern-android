@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build & test
 
-The Gradle wrapper (Gradle 9.8.1; AGP 9.4, Kotlin 2.4, compileSdk 37, targetSdk 36) is checked in:
+The Gradle wrapper (Gradle 9.9.3; AGP 9.5, Kotlin 2.4, compileSdk 37.1, targetSdk 36) is checked in:
 
 ```bash
 ./gradlew :app:assembleDebug                 # build debug APK
@@ -30,7 +30,7 @@ Build notes:
 - The debug build type signs with `${rootDir}/debug.keystore` (gitignored, not present locally). Per the README, remove `signingConfig = signingConfigs.getByName("debugConfig")` from `app/build.gradle.kts` locally if the build fails on signing — but the file comments say not to modify the signing configs for AI Studio, so don't commit that change.
 - No Firebase or other Google services (removed: they were unused). Dependabot (`.github/dependabot.yml`) opens weekly grouped PRs for Gradle and Actions; bump pre-commit hooks with `pre-commit autoupdate`.
 - Dependency versions live in `gradle/libs.versions.toml`. Unused libraries are removed (not commented out), so Dependabot doesn't keep updating them; there is no KSP, Room or Firebase.
-- Robolectric tests run with `@Config(sdk = [36])`. Robolectric 4.17 needs the `--add-exports`/`--add-opens` JVM flags set in `testOptions` (`app/build.gradle.kts`).
+- Robolectric tests run with `@Config(sdk = [36])`. Robolectric 4.18 runs with the `--add-exports`/`--add-opens` JVM flags set in `testOptions` (`app/build.gradle.kts`).
 
 ## Architecture
 

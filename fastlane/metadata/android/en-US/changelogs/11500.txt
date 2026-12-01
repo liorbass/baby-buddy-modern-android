@@ -1,0 +1,2 @@
+- Simplified Chinese translation, contributed by CoCongV
+- Updated Jetpack Compose and the build tools
