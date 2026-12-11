@@ -421,6 +421,7 @@
     <string name="save">Speichern</string>
     <string name="time">Zeit</string>
     <string name="now_at">Jetzt · %s</string>
+    <string name="change_time">Uhrzeit ändern</string>
     <string name="more_details">Mehr Details</string>
     <string name="hide_details">Details ausblenden</string>
     <string name="show_details">Details anzeigen</string>

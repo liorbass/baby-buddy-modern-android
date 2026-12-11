@@ -424,6 +424,7 @@
     <string name="save">Guardar</string>
     <string name="time">Hora</string>
     <string name="now_at">Ahora · %s</string>
+    <string name="change_time">Cambiar la hora</string>
     <string name="more_details">Más detalles</string>
     <string name="hide_details">Ocultar detalles</string>
     <string name="show_details">Mostrar detalles</string>

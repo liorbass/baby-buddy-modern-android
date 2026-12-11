@@ -421,6 +421,7 @@
     <string name="save">Opslaan</string>
     <string name="time">Tijd</string>
     <string name="now_at">Nu · %s</string>
+    <string name="change_time">Tijd wijzigen</string>
     <string name="more_details">Meer details</string>
     <string name="hide_details">Details verbergen</string>
     <string name="show_details">Details tonen</string>

@@ -424,6 +424,7 @@
     <string name="save">שמירה</string>
     <string name="time">זמן</string>
     <string name="now_at">עכשיו · %s</string>
+    <string name="change_time">שינוי השעה</string>
     <string name="more_details">פרטים נוספים</string>
     <string name="hide_details">הסתרת פרטים</string>
     <string name="show_details">הצגת פרטים</string>

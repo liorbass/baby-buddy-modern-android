@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.QuickAction
+import com.example.data.model.TimeFormat
 import com.example.ui.theme.OnSurface
 import com.example.ui.theme.OnSurfaceVariant
 import com.example.ui.theme.PrimaryColor
@@ -65,25 +66,35 @@ fun BottleDialog(initialMl: Int, initialFormula: Boolean, onDismiss: () -> Unit,
     DialogFrame(onDismiss = onDismiss) {
         DialogTitle(stringResource(R.string.log_bottle))
         Spacer(Modifier.height(20.dp))
-        BottleForm(initialMl = initialMl, initialFormula = initialFormula, onCancel = onDismiss, onSave = onSave)
+        BottleForm(initialMl = initialMl, initialFormula = initialFormula, onCancel = onDismiss, onSave = onSave, timeCollapsed = true)
     }
 }
 
-/** Bottle fields (time, milk type, amount, note) with Cancel / Save; used in a dialog and inline on the Log screen. */
+/**
+ * Bottle fields (time, milk type, amount, note) with Cancel / Save; used in a dialog and inline on the Log screen.
+ * With [timeCollapsed] the time starts as a one-line "Now · Change time" that opens the time field when tapped.
+ */
 @Composable
 fun BottleForm(
     initialMl: Int,
     initialFormula: Boolean,
     onCancel: () -> Unit,
-    onSave: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit
+    onSave: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit,
+    timeCollapsed: Boolean = false
 ) {
     var ml by remember { mutableIntStateOf(initialMl.coerceIn(ML_MIN, ML_MAX)) }
+    var showTime by remember { mutableStateOf(!timeCollapsed) }
     var formula by remember { mutableStateOf(initialFormula) }
     var notes by remember { mutableStateOf("") }
     var pickedTime by remember { mutableStateOf<Long?>(null) } // null = now
     Column {
-        NowTimeField(label = stringResource(R.string.time), picked = pickedTime, onChange = { pickedTime = it })
-        Spacer(Modifier.height(16.dp))
+        if (showTime) {
+            NowTimeField(label = stringResource(R.string.time), picked = pickedTime, onChange = { pickedTime = it })
+            Spacer(Modifier.height(16.dp))
+        } else {
+            ChangeTimeLink(onClick = { showTime = true })
+            Spacer(Modifier.height(8.dp))
+        }
         MilkToggle(formula = formula, onChange = { formula = it })
         Spacer(Modifier.height(20.dp))
         AmountStepper(ml = ml, onChange = { ml = it })
@@ -91,6 +102,19 @@ fun BottleForm(
         NotesField(value = notes, onChange = { notes = it }, placeholderText = stringResource(R.string.note_optional))
         Spacer(Modifier.height(24.dp))
         CancelSaveRow(onCancel = onCancel, onSave = { onSave(ml, formula, notes.trim(), pickedTime) })
+    }
+}
+
+/** "Now · 12:30 · Change time ▾": the collapsed time of a form logged now; tapping it shows the time field. */
+@Composable
+private fun ChangeTimeLink(onClick: () -> Unit) {
+    val openedAt = remember { System.currentTimeMillis() }
+    TextButton(onClick = onClick) {
+        Text(
+            stringResource(R.string.now_at, TimeFormat.clock(openedAt)) + " · " + stringResource(R.string.change_time),
+            color = OnSurfaceVariant
+        )
+        Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = OnSurfaceVariant)
     }
 }
 
