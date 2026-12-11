@@ -61,32 +61,29 @@ fun FeedTypeChooserDialog(onDismiss: () -> Unit, onBreastfeed: () -> Unit, onBot
 
 /** Log a bottle: amount in ml + formula/breast milk. */
 @Composable
-fun BottleDialog(initialMl: Int, initialFormula: Boolean, onDismiss: () -> Unit, onSave: (ml: Int, formula: Boolean, notes: String) -> Unit) {
+fun BottleDialog(initialMl: Int, initialFormula: Boolean, onDismiss: () -> Unit, onSave: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit) {
     DialogFrame(onDismiss = onDismiss) {
         DialogTitle(stringResource(R.string.log_bottle))
         Spacer(Modifier.height(20.dp))
-        BottleForm(initialMl = initialMl, initialFormula = initialFormula, onCancel = onDismiss, onSave = { ml, formula, notes, _ -> onSave(ml, formula, notes) }, showTime = false)
+        BottleForm(initialMl = initialMl, initialFormula = initialFormula, onCancel = onDismiss, onSave = onSave)
     }
 }
 
-/** Bottle fields (milk type, amount, optional time, note) with Cancel / Save; used in a dialog and inline on the Log screen. */
+/** Bottle fields (time, milk type, amount, note) with Cancel / Save; used in a dialog and inline on the Log screen. */
 @Composable
 fun BottleForm(
     initialMl: Int,
     initialFormula: Boolean,
     onCancel: () -> Unit,
-    onSave: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit,
-    showTime: Boolean = true
+    onSave: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit
 ) {
     var ml by remember { mutableIntStateOf(initialMl.coerceIn(ML_MIN, ML_MAX)) }
     var formula by remember { mutableStateOf(initialFormula) }
     var notes by remember { mutableStateOf("") }
     var pickedTime by remember { mutableStateOf<Long?>(null) } // null = now
     Column {
-        if (showTime) {
-            NowTimeField(label = stringResource(R.string.time), picked = pickedTime, onChange = { pickedTime = it })
-            Spacer(Modifier.height(16.dp))
-        }
+        NowTimeField(label = stringResource(R.string.time), picked = pickedTime, onChange = { pickedTime = it })
+        Spacer(Modifier.height(16.dp))
         MilkToggle(formula = formula, onChange = { formula = it })
         Spacer(Modifier.height(20.dp))
         AmountStepper(ml = ml, onChange = { ml = it })

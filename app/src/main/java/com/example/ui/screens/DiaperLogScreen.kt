@@ -174,6 +174,14 @@ fun DiaperForm(onSave: DiaperSave, modifier: Modifier = Modifier) {
     }
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(24.dp)) {
+        // Time of the change: now unless changed
+        TimeField(
+            label = stringResource(R.string.time),
+            millis = pickedTime ?: now,
+            onChange = { pickedTime = it },
+            valueText = if (pickedTime == null) stringResource(R.string.now_at, TimeFormat.clock(now)) else null
+        )
+
         // Type selector
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -216,14 +224,6 @@ fun DiaperForm(onSave: DiaperSave, modifier: Modifier = Modifier) {
                 onClick = { selectedType = DiaperType.DRY }
             )
         }
-
-        // Time of the change: now unless changed
-        TimeField(
-            label = stringResource(R.string.time),
-            millis = pickedTime ?: now,
-            onChange = { pickedTime = it },
-            valueText = if (pickedTime == null) stringResource(R.string.now_at, TimeFormat.clock(now)) else null
-        )
 
         // Amount
         if (selectedType != DiaperType.DRY) {

@@ -190,7 +190,7 @@ data class TodayActions(
     val onLogGrowth: (values: Map<GrowthKind, Double>, dateMillis: Long, notes: String) -> Unit = { _, _, _ -> },
     val onAddNote: (String) -> Unit = {},
     val onRemoveDashboardWidget: (DashboardWidgetType) -> Unit = {},
-    val onLogBottle: (ml: Int, formula: Boolean, notes: String) -> Unit = { _, _, _ -> },
+    val onLogBottle: (ml: Int, formula: Boolean, notes: String, timeMillis: Long?) -> Unit = { _, _, _, _ -> },
     val onTapSide: (BreastSide) -> Unit = {},
     val onEndFeed: () -> Unit = {}
 )
@@ -316,9 +316,9 @@ fun TodayDashboardScreen(state: TodayState, actions: TodayActions, modifier: Mod
                     initialMl = lastBottle?.amountMl ?: 120,
                     initialFormula = lastBottle?.bottleFormula ?: false,
                     onDismiss = { showBottleDialog = false },
-                    onSave = { ml, formula, notes ->
+                    onSave = { ml, formula, notes, time ->
                         showBottleDialog = false
-                        onLogBottle(ml, formula, notes)
+                        onLogBottle(ml, formula, notes, time)
                     }
                 )
             }

@@ -293,7 +293,7 @@ fun BabyBuddyApp(
             onLogTemperature = { value, notes -> viewModel.logTemperature(value, notes) },
             onAddNote = { text -> viewModel.addNote(text) },
             onRemoveDashboardWidget = { type -> viewModel.removeDashboardWidget(type) },
-            onLogBottle = { ml, formula, notes -> viewModel.logBottle(ml, formula, notes) },
+            onLogBottle = { ml, formula, notes, time -> viewModel.logBottle(ml, formula, notes, time) },
             onTapSide = { side -> viewModel.tapSide(side) },
             onEndFeed = { viewModel.endFeed() }
         )

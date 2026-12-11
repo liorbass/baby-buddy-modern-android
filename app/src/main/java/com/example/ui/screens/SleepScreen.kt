@@ -24,7 +24,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,6 +49,7 @@ import com.example.data.model.formatMinutes
 import com.example.data.model.isNapTime
 import com.example.ui.components.EditSleepDialog
 import com.example.ui.components.NapToggle
+import com.example.ui.components.NotesField
 import com.example.ui.components.TimeField
 import com.example.ui.theme.OnPrimary
 import com.example.ui.theme.OutlineColor
@@ -227,13 +227,7 @@ private fun RunningSleep(
             )
             TimeField(label = stringResource(R.string.fell_asleep), millis = timer.startMillis, onChange = onSetStart)
             NapToggle(isNap = isNap, onChange = { isNap = it })
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                label = { Text(stringResource(R.string.notes)) },
-                shape = RoundedCornerShape(20.dp),
-                modifier = Modifier.fillMaxWidth()
-            )
+            NotesField(value = notes, onChange = { notes = it }, placeholderText = stringResource(R.string.note_optional))
             Button(
                 onClick = {
                     if (notes != timer.notes) onNotesChange(notes)
@@ -279,13 +273,7 @@ private fun PastSleepForm(onLogPast: (start: Long, end: Long, isNap: Boolean, no
             modifier = Modifier.padding(start = 4.dp)
         )
         NapToggle(isNap = isNap, onChange = { napChoice = it })
-        OutlinedTextField(
-            value = notes,
-            onValueChange = { notes = it },
-            label = { Text(stringResource(R.string.notes)) },
-            shape = RoundedCornerShape(20.dp),
-            modifier = Modifier.fillMaxWidth()
-        )
+        NotesField(value = notes, onChange = { notes = it }, placeholderText = stringResource(R.string.note_optional))
         Button(
             onClick = {
                 onLogPast(fixedStart, end, isNap, notes.trim())

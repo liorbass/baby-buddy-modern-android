@@ -273,7 +273,7 @@ fun EditPumpingDialog(pumping: PumpingEvent, onDismiss: () -> Unit, onSave: (Pum
         DialogTitle(stringResource(R.string.dialog_edit_pumping))
         Spacer(Modifier.height(16.dp))
         // Keeps the entry's own date (it may be from earlier in the week)
-        TimeField(label = stringResource(R.string.time), millis = time, onChange = { time = it }, keepDay = true)
+        TimeField(label = stringResource(R.string.started), millis = time, onChange = { time = it }, keepDay = true)
         Spacer(Modifier.height(16.dp))
 
         AmountStepper(ml = ml, onChange = { ml = it }, max = PUMP_ML_MAX)

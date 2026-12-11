@@ -58,6 +58,8 @@ fun GrowthForm(
     val parsed = GrowthKind.entries.associateWith { parseGrowth(it, texts[it].orEmpty()) }
     val invalid = GrowthKind.entries.any { texts[it].orEmpty().isNotBlank() && parsed[it] == null }
     Column {
+        SegmentedToggle(options = listOf(stringResource(R.string.today), stringResource(R.string.yesterday)), selectedIndex = daysAgo, onSelect = { daysAgo = it })
+        Spacer(Modifier.height(16.dp))
         GrowthKind.entries.forEach { kind ->
             val text = texts[kind].orEmpty()
             val last = latest[kind]
@@ -80,9 +82,7 @@ fun GrowthForm(
             )
             Spacer(Modifier.height(4.dp))
         }
-        Spacer(Modifier.height(8.dp))
-        SegmentedToggle(options = listOf(stringResource(R.string.today), stringResource(R.string.yesterday)), selectedIndex = daysAgo, onSelect = { daysAgo = it })
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
         NotesField(value = notes, onChange = { notes = it }, placeholderText = stringResource(R.string.note_optional))
         Spacer(Modifier.height(24.dp))
         CancelSaveRow(
@@ -123,6 +123,8 @@ fun EditGrowthDialog(event: GrowthEvent, onDismiss: () -> Unit, onSave: (GrowthE
             Text(stringResource(R.string.dialog_logged_by, it), style = MaterialTheme.typography.bodyMedium, color = OnSurfaceVariant)
         }
         Spacer(Modifier.height(16.dp))
+        DateField(label = stringResource(R.string.date), millis = date, onChange = { date = it })
+        Spacer(Modifier.height(16.dp))
         OutlinedTextField(
             value = text,
             onValueChange = { v -> text = v.filter { it.isDigit() || it == '.' || it == ',' }.take(6) },
@@ -134,8 +136,6 @@ fun EditGrowthDialog(event: GrowthEvent, onDismiss: () -> Unit, onSave: (GrowthE
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(Modifier.height(12.dp))
-        DateField(label = stringResource(R.string.date), millis = date, onChange = { date = it })
         Spacer(Modifier.height(16.dp))
         NotesField(value = notes, onChange = { notes = it })
         Spacer(Modifier.height(20.dp))
