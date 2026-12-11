@@ -125,6 +125,17 @@ class BabyBuddyRepository {
         }.stateIn(syncScope, SharingStarted.Eagerly, null)
     }
 
+    // The latest bottle on the server, so a new bottle starts from the last one's amount and milk
+    private val _lastBottleRemote = MutableStateFlow<FeedingEvent?>(null)
+
+    /** The most recent bottle (today's if any, else the latest on the server): the bottle forms start from it. */
+    val lastBottle: StateFlow<FeedingEvent?> by lazy {
+        combine(_feedings, _lastBottleRemote) { today, remote ->
+            today.filter { it.type == FeedType.BOTTLE && it.amountMl != null }.maxByOrNull { it.timeMillis }
+                ?.takeIf { remote == null || it.timeMillis >= remote.timeMillis } ?: remote
+        }.stateIn(syncScope, SharingStarted.Eagerly, null)
+    }
+
     // The latest diaper change on the server, so "last diaper" still shows before today's first change
     private val _lastDiaperRemote = MutableStateFlow<DiaperEvent?>(null)
 
@@ -340,6 +351,7 @@ class BabyBuddyRepository {
 
         // The latest of each, from before today too (early in the morning today has little)
         _lastBreastfeedRemote.value = demo.feeds.firstOrNull { it.type == FeedType.NURSING }
+        _lastBottleRemote.value = demo.feeds.filter { it.type == FeedType.BOTTLE && it.amountMl != null }.maxByOrNull { it.timeMillis }
         _recentFeedsRemote.value = demo.feeds.sortedByDescending { it.timeMillis }.take(10)
         _lastDiaperRemote.value = demo.diapers.firstOrNull()
         _lastSleepEndRemote.value = demo.sleeps.maxOfOrNull { it.endMillis }
@@ -453,6 +465,7 @@ class BabyBuddyRepository {
             _lastBreastfeedRemote.value = recent.firstOrNull { it.type == FeedType.NURSING }
             _recentFeedsRemote.value = recent.sortedByDescending { it.timeMillis }
         }
+        fetchOrNull { api.getFeedings(auth, child, method = "bottle", limit = 1).body()!!.results.map(::mapFeeding) }?.let { _lastBottleRemote.value = it.firstOrNull() }
         fetchOrNull { api.getChanges(auth, child, limit = 1).body()!!.results.map(::mapChange) }?.let { _lastDiaperRemote.value = it.firstOrNull() }
         fetchOrNull { api.getSleep(auth, child, limit = 5).body()!!.results.map(::mapSleep) }?.let { recent -> _lastSleepEndRemote.value = recent.maxOfOrNull { it.endMillis } }
         fetchOrNull {
@@ -566,6 +579,7 @@ class BabyBuddyRepository {
         _tummyTimes.value = emptyList()
         _pumpings.value = emptyList()
         _lastBreastfeedRemote.value = null
+        _lastBottleRemote.value = null
         _recentFeedsRemote.value = emptyList()
         _lastDiaperRemote.value = null
         _lastSleepEndRemote.value = null
@@ -635,12 +649,14 @@ class BabyBuddyRepository {
         feedStore.update(event)
         // An older feed edited from History may be the "last breastfeed" (its last side drives Today and the widget)
         _lastBreastfeedRemote.update { if (it?.id == event.id) event else it }
+        _lastBottleRemote.update { if (it?.id == event.id) event else it }
         _recentFeedsRemote.update { list -> list.map { if (it.id == event.id) event else it }.sortedByDescending { it.timeMillis } }
     }
 
     fun deleteFeeding(id: Long) {
         feedStore.delete(feedStore.find(id) ?: return)
         _recentFeedsRemote.update { list -> list.filterNot { it.id == id } }
+        _lastBottleRemote.update { last -> if (last?.id == id) null else last }
         // The server's "last breastfeed" may have been this one: fall back to the one before it
         _lastBreastfeedRemote.update { last -> if (last?.id == id) _recentFeedsRemote.value.firstOrNull { it.type == FeedType.NURSING } else last }
     }

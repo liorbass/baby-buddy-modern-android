@@ -139,6 +139,7 @@ class MainViewModel(
     val tummyTimes: StateFlow<List<TummyTimeEvent>> = repository.tummyTimes
     val pumpings: StateFlow<List<PumpingEvent>> = repository.pumpings
     val lastBreastfeed: StateFlow<FeedingEvent?> = repository.lastBreastfeed
+    val lastBottle: StateFlow<FeedingEvent?> = repository.lastBottle
     val lastFeed: StateFlow<FeedingEvent?> = repository.lastFeed
     val previousFeedMillis: StateFlow<Long?> = repository.previousFeedMillis
     val lastDiaper: StateFlow<DiaperEvent?> = repository.lastDiaper

@@ -239,6 +239,7 @@ fun BabyBuddyApp(
     val historyIsCurrentWeek by viewModel.historyIsCurrentWeek.collectAsState()
     val historyFilter by viewModel.historyFilter.collectAsState()
     val lastBreastfeed by viewModel.lastBreastfeed.collectAsState()
+    val lastBottle by viewModel.lastBottle.collectAsState()
     val lastFeed by viewModel.lastFeed.collectAsState()
     val previousFeedMillis by viewModel.previousFeedMillis.collectAsState()
     val lastDiaper by viewModel.lastDiaper.collectAsState()
@@ -419,6 +420,7 @@ fun BabyBuddyApp(
                             connectionConfig = connectionConfig,
                             handoff = handoff,
                             recentFeedings = recentFeedings,
+                            lastBottle = lastBottle,
                             recentDiapers = recentDiapers,
                             recentTummyTimes = recentTummyTimes,
                             recentPumpings = recentPumpings,
@@ -523,6 +525,7 @@ fun BabyBuddyApp(
                     QuickLogModal(
                         liveTimerState = liveTimerState,
                         lastBreastfeed = lastBreastfeed,
+                        lastBottle = lastBottle,
                         previousFeedMillis = previousFeedMillis,
                         onSetSideSeconds = { side, sec -> viewModel.setSideSeconds(side, sec) },
                         onSetFeedStart = { viewModel.setFeedStart(it) },

@@ -138,6 +138,8 @@ data class TodayState(
     val liveTimerState: LiveTimerState,
     val connectionConfig: ServerConnectionConfig,
     val recentFeedings: List<FeedingEvent>,
+    /** The latest bottle (today's or the server's); a new bottle starts from its amount and milk. */
+    val lastBottle: FeedingEvent? = null,
     val handoff: HandoffSummary? = null, // what other caregivers logged while this phone was away
     val recentDiapers: List<DiaperEvent> = emptyList(),
     val recentTummyTimes: List<TummyTimeEvent> = emptyList(),
@@ -309,7 +311,7 @@ fun TodayDashboardScreen(state: TodayState, actions: TodayActions, modifier: Mod
             }
             if (showBottleDialog) {
                 // Start from the last bottle's amount and contents
-                val lastBottle = recentFeedings.firstOrNull { it.amountMl != null }
+                val lastBottle = state.lastBottle ?: recentFeedings.firstOrNull { it.amountMl != null }
                 BottleDialog(
                     initialMl = lastBottle?.amountMl ?: 120,
                     initialFormula = lastBottle?.bottleFormula ?: false,

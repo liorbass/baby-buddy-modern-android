@@ -99,6 +99,7 @@ fun QuickLogModal(
     lastPumpMl: Int = 120,
     lastPumpMinutes: Int = 20,
     lastBreastfeed: FeedingEvent? = null,
+    lastBottle: FeedingEvent? = null,
     previousFeedMillis: Long? = null,
     onSetSideSeconds: (BreastSide, Int) -> Unit = { _, _ -> },
     onSetFeedStart: (Long) -> Unit = {},
@@ -196,8 +197,8 @@ fun QuickLogModal(
                     onToggle = { toggle(entry) }
                 ) {
                     BottleForm(
-                        initialMl = 120,
-                        initialFormula = false,
+                        initialMl = lastBottle?.amountMl ?: 120,
+                        initialFormula = lastBottle?.bottleFormula ?: false,
                         onCancel = { open = null },
                         onSave = { ml, formula, notes, time ->
                             open = null
