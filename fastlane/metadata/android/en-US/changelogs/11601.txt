@@ -1,0 +1,3 @@
+- Every entry form has the same order: time first, then the details, then the note
+- Bottle from Today: the time is tucked away as "Now · Change time"; tap it to log an earlier bottle
+- Diaper and growth forms show the time or date at the top
