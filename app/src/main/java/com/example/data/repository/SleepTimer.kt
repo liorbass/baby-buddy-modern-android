@@ -2,6 +2,7 @@ package com.example.data.repository
 
 import android.content.SharedPreferences
 import com.example.data.model.SleepTimerState
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.isNapTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,7 +39,7 @@ class SleepTimer(
             ?.apply()
     }
 
-    fun start(startMillis: Long = System.currentTimeMillis()) {
+    fun start(startMillis: Long = serverSafeCurrentTimeMillis()) {
         if (_state.value.isRunning) return
         set(SleepTimerState(startMillis = startMillis, changedAtMillis = nextChangeMillis(_state.value.changedAtMillis)))
         onChanged()
@@ -58,7 +59,7 @@ class SleepTimer(
     }
 
     /** Ends the running sleep at [endMillis] and saves it; returns the entry id, or null if none was running. */
-    fun stop(endMillis: Long = System.currentTimeMillis(), isNap: Boolean? = null): Long? {
+    fun stop(endMillis: Long = serverSafeCurrentTimeMillis(), isNap: Boolean? = null): Long? {
         val t = _state.value
         if (!t.isRunning) return null
         cancel()

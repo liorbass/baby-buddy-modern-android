@@ -16,6 +16,7 @@ import com.example.MainActivity
 import com.example.R
 import com.example.data.model.SleepTimerState
 import com.example.data.model.TimeFormat
+import com.example.data.model.serverSafeCurrentTimeMillis
 
 /** Ongoing, lock-screen-visible notification while a sleep is being timed, with a "Woke up" action. */
 object SleepNotification {
@@ -48,13 +49,14 @@ object SleepNotification {
     /** The notification for a running sleep (also [TimerSyncService]'s foreground notification when no feed runs). */
     fun build(context: Context, state: SleepTimerState): Notification {
         ensureChannel(context)
-        // The start never changes while it runs, so the system chronometer can count on its own
+        // The timer state uses the server-safe clock; the system chronometer counts from wall time
+        val elapsed = (serverSafeCurrentTimeMillis() - state.startMillis).coerceAtLeast(0L)
         return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_widget_sleep)
             .setContentTitle(context.getString(R.string.sleeping))
             .setContentText(context.getString(R.string.since_time, TimeFormat.clock(state.startMillis)))
             .setUsesChronometer(true)
-            .setWhen(state.startMillis)
+            .setWhen(System.currentTimeMillis() - elapsed)
             .setShowWhen(true)
             .setOngoing(true)
             .setOnlyAlertOnce(true)

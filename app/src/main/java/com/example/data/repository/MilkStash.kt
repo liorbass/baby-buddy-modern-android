@@ -4,6 +4,7 @@ import com.example.data.model.FeedType
 import com.example.data.model.FeedingEvent
 import com.example.data.model.MILK_STASH_TAG
 import com.example.data.model.PumpingEvent
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.startOfDay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,7 +35,7 @@ internal class MilkStash(scope: CoroutineScope, pumpings: StateFlow<List<Pumping
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /** [ml] is on hand now; later pumping and bottles count from here. Returns the note text that records it. */
-    fun set(ml: Int, nowMillis: Long = System.currentTimeMillis()): String {
+    fun set(ml: Int, nowMillis: Long = serverSafeCurrentTimeMillis()): String {
         base.value = Base(ml, nowMillis, 0, 0)
         return "Milk stash: $ml ml"
     }

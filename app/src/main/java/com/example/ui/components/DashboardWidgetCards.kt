@@ -56,6 +56,7 @@ import com.example.data.model.WakeWindowPart
 import com.example.data.model.averageMinutes
 import com.example.data.model.formatGrowth
 import com.example.data.model.formatMinutes
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.growthPercentile
 import com.example.data.model.ordinalPercentile
 import com.example.ui.theme.ItemColors
@@ -429,11 +430,11 @@ fun WakeWindowsWidgetCard(
     onOpenSleep: () -> Unit,
     onRemoveWidget: () -> Unit
 ) {
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var now by remember { mutableLongStateOf(serverSafeCurrentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(60_000L - now % 60_000L)
-            now = System.currentTimeMillis()
+            now = serverSafeCurrentTimeMillis()
         }
     }
     val tint = ItemColors.tint(TrackedItem.SLEEP)

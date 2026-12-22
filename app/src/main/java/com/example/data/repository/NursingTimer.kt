@@ -6,6 +6,7 @@ import com.example.data.model.FeedType
 import com.example.data.model.FeedingEvent
 import com.example.data.model.LiveTimerState
 import com.example.data.model.TimeFormat
+import com.example.data.model.serverSafeCurrentTimeMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,7 +45,7 @@ class NursingTimer(
         val now = System.currentTimeMillis()
         val sessionOver = !t.isRunning || t.feedingLocalId == null || (t.isPaused && now - t.pausedAtMillis > SESSION_TIMEOUT_MS)
         when {
-            sessionOver -> startFeedOn(side, now)
+            sessionOver -> startFeedOn(side, serverSafeCurrentTimeMillis())
             !t.isPaused && t.activeBreast == side -> state.value = t.copy(isPaused = true, pausedAtMillis = now, lastActiveMillis = 0L)
             else -> state.value = t.copy(isPaused = false, activeBreast = side, pausedAtMillis = 0L, lastActiveMillis = 0L)
         }
