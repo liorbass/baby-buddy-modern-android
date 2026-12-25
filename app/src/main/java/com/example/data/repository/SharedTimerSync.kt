@@ -6,6 +6,7 @@ import com.example.data.model.FeedingEvent
 import com.example.data.model.LiveTimerState
 import com.example.data.model.SleepTimerState
 import com.example.data.model.TimeFormat
+import com.example.data.model.serverSafeCurrentTimeMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -244,8 +245,7 @@ internal class SharedTimerSync(
                 }
             }
             // The server rejects starts in the future, so allow for this phone's clock being ahead
-            val now = System.currentTimeMillis()
-            val start = minOf(startMillis.takeIf { it > 0 } ?: now, now - 60_000L)
+            val start = minOf(startMillis.takeIf { it > 0 } ?: System.currentTimeMillis(), serverSafeCurrentTimeMillis())
             val response = api.createRecord(auth, Endpoints.TIMERS, mapOf("child" to server.child, "name" to name, "start" to isoUtc(start)))
             if (response.isSuccessful) {
                 setRemoteId((response.body()?.get("id") as? Number)?.toLong())

@@ -40,6 +40,7 @@ import com.example.data.model.TimeFormat
 import com.example.data.model.TrackedItem
 import com.example.data.model.TummyTimeEvent
 import com.example.data.model.TummyTimeGoal
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.startOfDay
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -619,7 +620,7 @@ class BabyBuddyRepository {
     fun liveFeedUserNotes(): String = nursing.notes()
 
     /** Returns the new entry's id (for undo). */
-    fun addDiaperLog(event: DiaperEvent, timeMs: Long = System.currentTimeMillis()): Long = diaperStore.add(event.copy(id = nextLocalId(), timeMillis = timeMs, timeFormatted = formatClock(timeMs), caregiver = myName()))
+    fun addDiaperLog(event: DiaperEvent, timeMs: Long = serverSafeCurrentTimeMillis()): Long = diaperStore.add(event.copy(id = nextLocalId(), timeMillis = timeMs, timeFormatted = formatClock(timeMs), caregiver = myName()))
 
     fun updateDiaper(updated: DiaperEvent) {
         diaperStore.update(updated)
@@ -633,7 +634,7 @@ class BabyBuddyRepository {
 
     fun addFeeding(event: FeedingEvent): Long = feedStore.add(event.copy(caregiver = event.caregiver ?: myName()))
 
-    fun logBottle(ml: Int, formula: Boolean, timeMs: Long = System.currentTimeMillis(), notes: String = ""): Long = addFeeding(
+    fun logBottle(ml: Int, formula: Boolean, timeMs: Long = serverSafeCurrentTimeMillis(), notes: String = ""): Long = addFeeding(
         FeedingEvent(
             id = nextLocalId(),
             timeMillis = timeMs,
@@ -667,7 +668,7 @@ class BabyBuddyRepository {
 
     /** [startMillis] defaults to "just finished": now minus the duration. */
     fun logPumping(ml: Int, minutes: Int, notes: String, startMillis: Long? = null): Long {
-        val start = startMillis ?: (System.currentTimeMillis() - minutes * 60_000L)
+        val start = startMillis ?: (serverSafeCurrentTimeMillis() - minutes * 60_000L)
         val event = PumpingEvent(
             id = nextLocalId(),
             timeMillis = start,
@@ -681,7 +682,7 @@ class BabyBuddyRepository {
     }
 
     fun logTemperature(value: Double, notes: String): Long {
-        val now = System.currentTimeMillis()
+        val now = serverSafeCurrentTimeMillis()
         val event = TemperatureEvent(
             id = nextLocalId(),
             timeMillis = now,
@@ -714,7 +715,7 @@ class BabyBuddyRepository {
     /** Each kind has its own endpoint and ids, so a weight and a length can share an id. */
     fun deleteGrowth(kind: GrowthKind, id: Long) = growthStore.find(id, kind.endpoint)?.let(growthStore::delete)
 
-    fun addNote(text: String, tags: List<String> = emptyList(), timeMillis: Long = System.currentTimeMillis()): Long = noteStore.add(NoteEvent(id = nextLocalId(), timeMillis = timeMillis, timeFormatted = formatClock(timeMillis), text = text, tags = tags))
+    fun addNote(text: String, tags: List<String> = emptyList(), timeMillis: Long = serverSafeCurrentTimeMillis()): Long = noteStore.add(NoteEvent(id = nextLocalId(), timeMillis = timeMillis, timeFormatted = formatClock(timeMillis), text = text, tags = tags))
 
     // --- Baths: notes tagged BATH_TAG ---
 
@@ -794,13 +795,13 @@ class BabyBuddyRepository {
 
     fun deleteSleep(id: Long) = sleepStore.find(id)?.let(sleepStore::delete)
 
-    fun startSleep(startMillis: Long = System.currentTimeMillis()) = sleeping.start(startMillis)
+    fun startSleep(startMillis: Long = serverSafeCurrentTimeMillis()) = sleeping.start(startMillis)
 
     fun setSleepStart(startMillis: Long) = sleeping.setStart(startMillis)
 
     fun setSleepNotes(notes: String) = sleeping.setNotes(notes)
 
-    fun stopSleep(endMillis: Long = System.currentTimeMillis(), isNap: Boolean? = null): Long? = sleeping.stop(endMillis, isNap)
+    fun stopSleep(endMillis: Long = serverSafeCurrentTimeMillis(), isNap: Boolean? = null): Long? = sleeping.stop(endMillis, isNap)
 
     fun cancelSleep() = sleeping.cancel()
 
@@ -972,7 +973,7 @@ class BabyBuddyRepository {
 
     /** Logs a tummy-time session that just ended; returns its id (for undo). */
     fun addTummyTimeMinutes(additionalMinutes: Int): Long {
-        val endMs = System.currentTimeMillis()
+        val endMs = serverSafeCurrentTimeMillis()
         val startMs = endMs - additionalMinutes * 60_000L
         val event = TummyTimeEvent(
             id = nextLocalId(),

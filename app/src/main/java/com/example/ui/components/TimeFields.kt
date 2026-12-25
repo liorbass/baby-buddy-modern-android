@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.TimeFormat
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.dayAndTime
 import com.example.ui.theme.OnSurface
 import com.example.ui.theme.OnSurfaceVariant
@@ -141,12 +142,13 @@ fun TimeField(
 /** A [TimeField] that shows "Now · 19:06" until a time is picked ([picked] null = now). */
 @Composable
 internal fun NowTimeField(label: String, picked: Long?, onChange: (Long) -> Unit) {
-    val openedAt = remember { System.currentTimeMillis() }
+    val shownAt = remember { System.currentTimeMillis() }
+    val pickedAt = remember { serverSafeCurrentTimeMillis() }
     TimeField(
         label = label,
-        millis = picked ?: openedAt,
+        millis = picked ?: pickedAt,
         onChange = onChange,
-        valueText = if (picked == null) stringResource(R.string.now_at, TimeFormat.clock(openedAt)) else null
+        valueText = if (picked == null) stringResource(R.string.now_at, TimeFormat.clock(shownAt)) else null
     )
 }
 

@@ -47,6 +47,7 @@ import com.example.data.model.SleepTimerState
 import com.example.data.model.TimeFormat
 import com.example.data.model.formatMinutes
 import com.example.data.model.isNapTime
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.ui.components.EditSleepDialog
 import com.example.ui.components.NapToggle
 import com.example.ui.components.NotesField
@@ -198,10 +199,10 @@ private fun RunningSleep(
     onCancel: () -> Unit,
     framed: Boolean = true
 ) {
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var now by remember { mutableLongStateOf(serverSafeCurrentTimeMillis()) }
     LaunchedEffect(timer.startMillis) {
         while (true) {
-            now = System.currentTimeMillis()
+            now = serverSafeCurrentTimeMillis()
             delay(1000L)
         }
     }
@@ -253,7 +254,7 @@ private fun RunningSleep(
 
 @Composable
 private fun PastSleepForm(onLogPast: (start: Long, end: Long, isNap: Boolean, notes: String) -> Unit) {
-    val openedAt = remember { System.currentTimeMillis() }
+    val openedAt = remember { serverSafeCurrentTimeMillis() }
     var start by remember { mutableLongStateOf(openedAt - 60 * 60_000L) }
     var end by remember { mutableLongStateOf(openedAt) }
     var napChoice by remember { mutableStateOf<Boolean?>(null) } // null = by start time

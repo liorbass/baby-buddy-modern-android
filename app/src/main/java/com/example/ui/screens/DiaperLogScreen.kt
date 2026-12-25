@@ -60,6 +60,7 @@ import com.example.data.model.DiaperType
 import com.example.data.model.TimeFormat
 import com.example.data.model.TrackedItem
 import com.example.data.model.diaperValueLabel
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.ui.components.TimeField
 import com.example.ui.theme.ItemColors
 import com.example.ui.theme.OnPrimary
@@ -147,11 +148,11 @@ fun DiaperForm(onSave: DiaperSave, modifier: Modifier = Modifier) {
     var rashPresent by remember { mutableStateOf(false) }
     var selectedSkinBarriers by remember { mutableStateOf(setOf<String>()) }
     var pickedTime by remember { mutableStateOf<Long?>(null) } // null = now
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var now by remember { mutableLongStateOf(serverSafeCurrentTimeMillis()) }
     LaunchedEffect(Unit) {
         while (true) {
             delay(15_000L)
-            now = System.currentTimeMillis()
+            now = serverSafeCurrentTimeMillis()
         }
     }
     var notesText by remember { mutableStateOf("") }

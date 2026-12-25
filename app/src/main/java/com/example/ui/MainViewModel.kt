@@ -48,6 +48,7 @@ import com.example.data.model.TummyTimeGoal
 import com.example.data.model.WakeWindowPart
 import com.example.data.model.formatGrowth
 import com.example.data.model.formatMinutes
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.startOfDay
 import com.example.data.repository.BabyBuddyRepository
 import com.example.update.AppUpdater
@@ -384,7 +385,7 @@ class MainViewModel(
     }
 
     fun logBottle(ml: Int, formula: Boolean, notes: String = "", timeMillis: Long? = null) {
-        val id = repository.logBottle(ml, formula, timeMs = timeMillis ?: System.currentTimeMillis(), notes = notes)
+        val id = repository.logBottle(ml, formula, timeMs = timeMillis ?: serverSafeCurrentTimeMillis(), notes = notes)
         showToast(AppText.get(if (formula) R.string.toast_bottle_logged_formula else R.string.toast_bottle_logged_breast_milk, ml), undo = { repository.deleteFeeding(id) })
     }
 
@@ -497,7 +498,7 @@ class MainViewModel(
     fun stopSleep(isNap: Boolean) {
         val start = sleepTimer.value.startMillis
         val id = repository.stopSleep(isNap = isNap) ?: return
-        val minutes = ((System.currentTimeMillis() - start) / 60_000L).toInt()
+        val minutes = ((serverSafeCurrentTimeMillis() - start) / 60_000L).toInt()
         showToast(AppText.get(if (isNap) R.string.toast_nap_saved else R.string.toast_sleep_saved, formatMinutes(minutes)), undo = { repository.deleteSleep(id) })
     }
 
@@ -566,7 +567,7 @@ class MainViewModel(
             skinBarrierApplied = skinBarriers,
             notes = notes
         )
-        val id = repository.addDiaperLog(event, timeMillis ?: System.currentTimeMillis())
+        val id = repository.addDiaperLog(event, timeMillis ?: serverSafeCurrentTimeMillis())
 
         if (startNursingAfter) {
             showToast(AppText.get(R.string.toast_diaper_saved_start_timer))
@@ -696,7 +697,7 @@ class MainViewModel(
     val lastBathMillis: StateFlow<Long?> = repository.lastBathMillis
 
     fun logBath(timeMillis: Long?, notes: String) {
-        val id = repository.logBath(timeMillis ?: System.currentTimeMillis(), notes)
+        val id = repository.logBath(timeMillis ?: serverSafeCurrentTimeMillis(), notes)
         showToast(AppText.get(R.string.toast_bath_logged), undo = { repository.deleteNote(id) })
     }
 

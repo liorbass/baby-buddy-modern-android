@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.QuickAction
 import com.example.data.model.TimeFormat
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.ui.theme.OnSurface
 import com.example.ui.theme.OnSurfaceVariant
 import com.example.ui.theme.PrimaryColor
@@ -134,7 +135,7 @@ fun PumpingForm(initialMl: Int, initialMinutes: Int, onCancel: () -> Unit, onSav
     var ml by remember { mutableIntStateOf(initialMl.coerceIn(ML_MIN, PUMP_ML_MAX)) }
     var minutes by remember { mutableIntStateOf(initialMinutes.coerceIn(PUMP_MIN_MINUTES, PUMP_MAX_MINUTES)) }
     var notes by remember { mutableStateOf("") }
-    val openedAt = remember { System.currentTimeMillis() }
+    val openedAt = remember { serverSafeCurrentTimeMillis() }
     var pickedStart by remember { mutableStateOf<Long?>(null) } // null = follows the duration
     val start = pickedStart ?: (openedAt - minutes * 60_000L)
 
@@ -153,7 +154,7 @@ fun PumpingForm(initialMl: Int, initialMinutes: Int, onCancel: () -> Unit, onSav
         Spacer(Modifier.height(20.dp))
         NotesField(value = notes, onChange = { notes = it }, placeholderText = stringResource(R.string.note_optional))
         Spacer(Modifier.height(24.dp))
-        CancelSaveRow(onCancel = onCancel, onSave = { onSave(ml, minutes, notes.trim(), pickedStart ?: (System.currentTimeMillis() - minutes * 60_000L)) })
+        CancelSaveRow(onCancel = onCancel, onSave = { onSave(ml, minutes, notes.trim(), pickedStart ?: (serverSafeCurrentTimeMillis() - minutes * 60_000L)) })
     }
 }
 

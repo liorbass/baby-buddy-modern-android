@@ -98,6 +98,7 @@ import com.example.data.model.TodayTile
 import com.example.data.model.TrackedItem
 import com.example.data.model.TummyTimeEvent
 import com.example.data.model.TummyTimeGoal
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.WakeWindow
 import com.example.data.model.WakeWindowPart
 import com.example.data.model.averageMinutes
@@ -630,10 +631,10 @@ fun LiveFeedingBanner(
 /** Shown while a sleep is being timed; opens the Sleep screen. */
 @Composable
 private fun SleepingBanner(startMillis: Long, onClick: () -> Unit) {
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var now by remember { mutableLongStateOf(serverSafeCurrentTimeMillis()) }
     LaunchedEffect(startMillis) {
         while (true) {
-            now = System.currentTimeMillis()
+            now = serverSafeCurrentTimeMillis()
             delay(1000L)
         }
     }
