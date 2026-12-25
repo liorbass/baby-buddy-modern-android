@@ -35,8 +35,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.TimeFormat
-import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.data.model.dayAndTime
+import com.example.data.model.serverSafeCurrentTimeMillis
 import com.example.ui.theme.OnSurface
 import com.example.ui.theme.OnSurfaceVariant
 import com.example.ui.theme.PrimaryColor
