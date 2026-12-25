@@ -1,0 +1,3 @@
+- Entries logged "now" and timers are saved one minute back, so the server no longer rejects them when the phone's clock runs slightly ahead of it (thanks @nikital)
+- Times you pick yourself are saved exactly as before
+- Library updates
